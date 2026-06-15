@@ -1,7 +1,7 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { ProfileComponent } from '../cards/profile/profile.component';
+import { HeroComponent } from '../cards/hero/hero.component';
 import { Project2Component } from '../cards/project-2/project-2.component';
 import { GithubComponent } from '../cards/github/github.component';
 import { HowItStartedComponent } from '../cards/how-it-started/how-it-started.component';
@@ -15,7 +15,7 @@ import { CodingProfilesComponent } from '../cards/coding-profiles/coding-profile
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, MatSlideToggleModule, ProfileComponent, MapsComponent, TechsComponent, DarkmodeComponent, SocialComponent, CodingProfilesComponent, ContactMeComponent, HowItStartedComponent, GithubComponent, Project2Component],
+  imports: [CommonModule, MatSlideToggleModule, HeroComponent, MapsComponent, TechsComponent, DarkmodeComponent, SocialComponent, CodingProfilesComponent, ContactMeComponent, HowItStartedComponent, GithubComponent, Project2Component],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

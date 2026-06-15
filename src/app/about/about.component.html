@@ -1,154 +1,129 @@
-<div class="container mx-auto grid grid-cols-2  lg:grid-cols-4 gap-4 p-4 px-10 xl:px-32 pb-20 content">
-    <div
-        class="bg-white row-span-2 md:row-span-1 col-span-4 dark:bg-gray-800 rounded-[30px] p-6 sm:p-10 flex flex-col gap-4 min-h-[280px] hover:shadow-lg dark:hover:shadow-xl hover-trigger">
-        <div class="relative w-20 h-20 lg:w-24 lg:h-24 image-container">
-            <div class="absolute -right-20 -top-4 rounded-full bg-orange-500 px-3 pb-2 pt-1 text-sm font-semibold leading-none tracking-wide text-white hidden xl:block"
-                style="filter: blur(0px); opacity: 1; transform: none;">
-                <span class="inline-block text-base">Hi there!</span>
-                <svg width="21" height="13" viewBox="0 0 21 13" fill="none" xmlns="http://www.w3.org/2000/svg"
-                    class="absolute -bottom-[11px] left-5 w-5 rotate-2 text-orange-500">
-                    <path
-                        d="M20.473.465c-2.222 5.25-5.185 9.662-10.413 12.585C9.04 6.101 6.946 4.072-.096 1.182L3.5 1l14-.5 2.973-.035z"
-                        fill="currentColor">
-                    </path>
-                </svg>
-            </div>
-            <!-- Default Image -->
-            <img class="default-image w-full h-full object-cover" src="assets/img/Me.png" alt="default image">
-            <!-- Hover Image -->
-            <img class="hover-image w-full h-full object-cover" src="assets/img/mepopper.png" alt="hover image">
-        </div>
-        <div class="relative inline-block">
-            <p class="font-medium text-gray-500 dark:text-gray-300 text-md">
-                {{ aboutme }}
-            </p>
-        </div>
-    </div>
+<div class="about">
+  <div class="inner">
+    <!-- terminal header -->
+    <p class="cmdline">
+      <span class="prompt">anmol&#64;portfolio</span>:<span class="path">~/about</span>$ git log
+      --oneline --graph<span class="caret"></span>
+    </p>
 
-    <div
-        class="bg-white col-span-4 lg:col-span-2 row-span-2 dark:bg-gray-800 rounded-[30px] p-6 flex flex-col gap-4 min-h-[560px] hover:shadow-lg dark:hover:shadow-xl hover-trigger">
-        <div class="relative inline-block">
-            <span class="font-bold font-playwrite text-2xl text-black dark:text-white inline-block">
-                Work Experience </span>
-            <!-- Work Experience -->
-            <!-- border-gray-300 dark:border-sky-800 hover:shadow-lg dark:hover:shadow-xl -->
-            @for (item of work; track $index) {
-            <div class="border rounded-xl my-6 p-3 relative border-gray-300 dark:border-sky-800">
-                <!-- Position -->
-                <div>
-                    <p class="text-md md:text-xl roboto-mono-500 bold text-sky-800 dark:text-white ">
-                        {{item.position}}
-                    </p>
-                    <div class="flex justify-between flex-grow items-center">
-                        <!-- Company -->
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <p class="text-md md:text-xl roboto-mono-500 text-gray-800 dark:text-white break-keep">
-                                {{item.company}}
-                            </p>
-                            @if (item.time_period.includes('Present')) {
-                            <span class="flex items-center gap-1 bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400 text-xs font-semibold px-2 py-0.5 rounded-full">
-                                <span class="w-1.5 h-1.5 rounded-full bg-green-500 inline-block animate-pulse"></span>
-                                Current
-                            </span>
-                            }
-                        </div>
-                        <!-- Time period -->
-                        <p class="text-xs md:text-md font-medium text-gray-500 dark:text-gray-300 shrink-0">{{item.time_period}}</p>
-                    </div>
+    <p class="bio">{{ aboutme }}</p>
 
-                    <!-- Place -->
-                    <p class="text-xs text-gray-500 dark:text-gray-300">{{item.place}}</p>
+    <ol class="timeline" #timeline>
+      <svg class="flow" #flowSvg preserveAspectRatio="none" aria-hidden="true">
+        <path class="flow-base" #basePath fill="none" />
+        <path class="flow-lit" #litPath fill="none" />
+        <path class="flow-trail" #trailPath fill="none" style="opacity: 0" />
+        <circle class="flow-head" #flowHead r="5" style="opacity: 0" />
+      </svg>
+      @for (c of commits; track c.hash) {
+      <li
+        #commitEl
+        class="commit"
+        [class.is-head]="c.head"
+        [class.open]="expanded === c.hash"
+        [class.side-left]="$even"
+        [class.side-right]="$odd"
+        [attr.data-kind]="c.kind"
+        [style.--rd]="$index * 70 + 'ms'"
+      >
+        <span class="node" #nodeEl></span>
 
-                    <!-- Tech icons -->
-                    <div class="flex flex-wrap gap-2 mt-2 mb-1">
-                        @for (t of item.tech; track $index) {
-                        <div class="relative group">
-                            <img [src]="t.image" [alt]="t.name" loading="lazy"
-                                class="w-5 h-5 object-contain opacity-70 hover:opacity-100 transition">
-                            <div class="hidden group-hover:block absolute bottom-full mb-1 left-1/2 -translate-x-1/2 bg-gray-700 text-white text-xs py-0.5 px-1.5 rounded whitespace-nowrap z-10">
-                                {{t.name}}
-                            </div>
-                        </div>
-                        }
-                    </div>
-                    <!-- Projects -->
-                    <div class="">
-
-
-                        <span
-                            class="text-sm md:text-md font-medium text-sky-500 dark:text-gray-300 md:mb-3 break-keep">Projects
-                            : </span>
-
-                        <div class="flex flex-wrap gap-4">
-                            <!-- Projects -->
-                            @for (tech of item.projects; track $index) {
-                            <div>
-                                @if (tech.image && tech.image !== '#') {
-                                <img class="w-32 sm:w-36 object-contain hover:shadow-lg dark:hover:shadow-xl"
-                                    [src]="tech.image" alt="projects" loading="lazy">
-                                } @else {
-                                <div class="w-32 sm:w-36 h-16 flex items-center justify-center rounded-xl border border-dashed border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700">
-                                    <span class="text-xs text-gray-400 dark:text-gray-500 text-center px-2">No preview</span>
-                                </div>
-                                }
-                                <p class="font-medium text-gray-500 dark:text-gray-300 text-sm mt-1">{{tech.name}}</p>
-                            </div>
-                            }
-                        </div>
-                        <div class="mt-10">
-                            <button (click)="openPopup(item)">
-                                <div
-                                    class="bg-gray-300 dark:bg-gray-700 w-10 h-10 rounded-full absolute right-0 bottom-0 m-4 flex justify-center items-center hover:ring-4 ring-gray-200 dark:ring-gray-400 hover:transition duration-700 ease-in-out">
-                                    <svg id="Arrow.7" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                        viewBox="0 0 18.256 18.256" style="transition:.3s">
-                                        <g id="Group_7" data-name="Group 7" transform="translate(5.363 5.325)">
-                                            <path id="Path_10" data-name="Path 10" d="M14.581,7.05,7.05,14.581"
-                                                transform="translate(-7.05 -7.012)" fill="none" stroke="#0D1117"
-                                                stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                            </path>
-                                            <path id="Path_11" data-name="Path 11" d="M10,7l5.287.037.038,5.287"
-                                                transform="translate(-7.756 -7)" fill="none" stroke="#0D1117"
-                                                stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                            </path>
-                                        </g>
-                                        <path id="Path_12" data-name="Path 12" d="M0,0H18.256V18.256H0Z" fill="none">
-                                        </path>
-                                    </svg>
-                                </div>
-                            </button>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
+        <div class="entry">
+          <button
+            class="row"
+            type="button"
+            [class.clickable]="!!c.work"
+            (click)="c.work && toggle(c.hash)"
+            [attr.aria-expanded]="c.work ? expanded === c.hash : null"
+          >
+            <span class="hash">{{ c.hash }}</span>
+            <span class="info">
+              <span class="title-line">
+                <span class="title">{{ c.title }}</span>
+                @if (c.head) {
+                <span class="badge">HEAD</span>
+                }
+              </span>
+              <span class="sub">
+                @if (c.subtitle) {
+                <span class="role">{{ c.subtitle }}</span>
+                <span class="dot-sep">·</span>
+                }
+                <span class="date">{{ c.date }}</span>
+                @if (c.place) {
+                <span class="place">· {{ c.place }}</span>
+                }
+              </span>
+            </span>
+            @if (c.work) {
+            <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path
+                d="M6 9l6 6 6-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
             }
-        </div>
-    </div>
+          </button>
 
-    <div
-        class="bg-white col-span-4 lg:col-span-2 row-span-2 dark:bg-gray-800 rounded-[30px] p-6 flex flex-col gap-4  hover:shadow-lg dark:hover:shadow-xl hover-trigger">
-        <div class="relative inline-block">
-            <!-- Education -->
-            <span class="font-bold font-playwrite text-2xl text-black dark:text-white inline-block">
-                Education </span>
-            @for (item of education; track $index) {
-            <div class="border rounded-xl my-6 p-3 border-gray-300 dark:border-sky-800">
-                <!-- qualified -->
-                <p class="text-md md:text-xl roboto-mono-500  text-sky-800 dark:text-white mt-6">
-                    {{item.qualified}}
-                </p>
-                <div class="flex flex-grow justify-between">
-                    <!-- studied at -->
-                    <p class="text-md md:text-xl roboto-mono-500 text-gray-800 dark:text-white break-keep">
-                        {{item.studied_at}}
-                    </p>
-                    <!-- Time period -->
-                    <p class="text-xs md:text-md font-medium text-gray-500 dark:text-gray-300">{{item.time_period}}</p>
+          @if (c.note) {
+          <p class="note">{{ c.note }}</p>
+          }
+
+          @if (c.work) {
+          <div class="detail-wrap">
+            <div class="detail">
+              <section>
+                <h3>// overview</h3>
+                <p>{{ c.work.overview }}</p>
+              </section>
+              <section>
+                <h3>// my role</h3>
+                <p class="pre">{{ c.work.my_role }}</p>
+              </section>
+              <section>
+                <h3>// impact</h3>
+                <p>{{ c.work.impact }}</p>
+              </section>
+
+              @if (c.work.projects.length) {
+              <section>
+                <h3>// shipped</h3>
+                <div class="projects">
+                  @for (p of c.work.projects; track p.name) {
+                  <div class="project">
+                    @if (p.image) {
+                    <img [src]="p.image" [alt]="p.name" loading="lazy" />
+                    }
+                    @if (isValidLink(p.link)) {
+                    <a [href]="p.link" target="_blank" rel="noopener noreferrer"
+                      >{{ p.name }} ↗</a
+                    >
+                    } @else {
+                    <span>{{ p.name }}</span>
+                    }
+                  </div>
+                  }
                 </div>
-                <!-- Place -->
-                <p class="font-medium text-gray-500 dark:text-gray-300">{{item.place}}</p>
+              </section>
+              }
+
+              <div class="chips">
+                @for (t of c.work.tech; track t.name) {
+                <a class="chip" [href]="t.link" target="_blank" rel="noopener noreferrer">
+                  <img [src]="t.image" [alt]="t.name" loading="lazy" />{{ t.name }}
+                </a>
+                }
+              </div>
             </div>
-            }
+          </div>
+          }
         </div>
-    </div>
+      </li>
+      }
+    </ol>
+  </div>
 </div>

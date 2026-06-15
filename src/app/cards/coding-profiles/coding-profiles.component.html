@@ -1,5 +1,5 @@
 <div
-  class="col-span-2 md:col-span-1 rounded-[30px] bg-white dark:bg-gray-800 p-5 h-[576px] hover:shadow-lg dark:hover:shadow-xl flex flex-col gap-3"
+  class="col-span-2 md:col-span-1 rounded-[30px] bg-white dark:bg-rated-panel dark:border dark:border-rated-line p-5 h-[576px] hover:shadow-lg dark:hover:shadow-xl flex flex-col gap-3"
 >
   <div class="flex items-start justify-between gap-3">
     <div>
@@ -17,11 +17,11 @@
     </span>
   </div>
 
-  <div class="space-y-2">
+  <div class="space-y-2 flex-1 overflow-y-auto pr-1 -mr-1">
     @if (isLoading) {
     <div class="animate-pulse space-y-2">
       @for (i of [1,2,3]; track i) {
-      <div class="flex items-center justify-between rounded-xl border border-gray-200 dark:border-gray-700 p-2">
+      <div class="flex items-center justify-between rounded-xl border border-gray-200 dark:border-rated-line p-2">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 bg-gray-300 dark:bg-gray-600 rounded-lg"></div>
           <div class="space-y-1">
@@ -36,7 +36,7 @@
     } @else {
     @for (profile of profiles; track profile.platform) {
     <a
-      class="flex items-center justify-between rounded-xl border border-gray-200 dark:border-gray-700 p-2 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition"
+      class="flex items-center justify-between rounded-xl border border-gray-200 dark:border-rated-line p-2 hover:bg-gray-50 dark:hover:bg-rated-panel2/60 transition"
       [href]="profile.url"
       target="_blank"
       rel="noopener noreferrer"
@@ -60,7 +60,7 @@
         </div>
       </div>
       <span
-        class="text-[10px] px-2 py-1 rounded-full bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300 flex items-center gap-1"
+        class="text-[10px] px-2 py-1 rounded-full bg-gray-100 text-gray-600 dark:bg-rated-panel2 dark:text-gray-300 flex items-center gap-1"
       >
         <img [src]="profile.categoryIcon" [alt]="profile.category + ' icon'" class="w-3 h-3" />
         {{ profile.category }}

@@ -1,0 +1,73 @@
+<div class="editor">
+  <!-- editor tab bar -->
+  <div class="tabbar">
+    <div class="tab active"><span class="dot"></span>anmol.tsx</div>
+    <div class="tab">about.md</div>
+    <div class="tab-spacer"></div>
+    <div class="verdict"><span class="blip"></span>AC</div>
+  </div>
+
+  <!-- terminal path line -->
+  <div class="pathline">
+    <span class="prompt">anmol&#64;portfolio</span>:<span class="path">~/who-am-i</span>$ whoami<span
+      class="caret"
+    ></span>
+  </div>
+
+  <!-- hero -->
+  <section class="hero">
+    <p class="eyebrow"><span class="slash">//</span> status: open to full-stack roles</p>
+    <h1>Anmol<br />Chandrakar<span class="accent">.</span></h1>
+    <p class="lede">
+      I turn ideas into shipped software — from competitive programming at IIIT to
+      production Next.js apps that real teams use every day.
+    </p>
+    <p class="runline">
+      <span><b>3</b> internships</span><span class="sep">·</span>
+      <span><b>5</b> projects shipped</span><span class="sep">·</span>
+      <span><b>32+</b> tools</span><span class="sep">·</span>
+      <span><b>2+</b> yrs</span>
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" routerLink="/projects">View projects →</a>
+      <a
+        class="btn btn-ghost"
+        href="https://github.com/kirigaya07"
+        target="_blank"
+        rel="noopener noreferrer"
+        >$ open github</a
+      >
+    </div>
+  </section>
+
+  <!-- the proof: real contribution graph as hero thesis -->
+  <section class="proof">
+    <div class="proof-head">
+      <div class="proof-title">the proof — <b>a year of commits</b>, not a tagline</div>
+    </div>
+    <img
+      class="graph"
+      [src]="contribGraph"
+      alt="Anmol's GitHub contribution graph over the last year"
+      loading="lazy"
+    />
+  </section>
+
+  <!-- the signature: a rated stack -->
+  <section class="stack">
+    <div class="stack-head"><span class="slash">//</span> stack, rated by depth</div>
+    <div class="tiers">
+      @for (skill of skills; track skill.name) {
+      <span class="chip">
+        <span class="rank" [attr.data-tier]="skill.tier"></span>{{ skill.name }}
+        <small>{{ skill.label }}</small>
+      </span>
+      }
+    </div>
+    <div class="tier-key">
+      @for (k of tierKey; track k.tier) {
+      <span><i [attr.data-tier]="k.tier"></i> {{ k.label }}</span>
+      }
+    </div>
+  </section>
+</div>
