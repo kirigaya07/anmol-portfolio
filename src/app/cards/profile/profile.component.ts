@@ -38,7 +38,7 @@ export class ProfileComponent implements OnInit {
       setTimeout(() => {
         this.animatePopup = true;
       }, 50);  // Small delay to allow DOM to render
-    }, 2500); // 3 seconds delay for popup
+    }, 2500); // 2.5s delay before showing popup
   
   }
 

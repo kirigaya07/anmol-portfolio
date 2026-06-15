@@ -13,13 +13,9 @@ export class ContactMeComponent {
   constructor(public confettiService: ConfettiService) {}
   value = 'anmolchandrakariiit@gmail.com';
 
-  handleClick(event: MouseEvent) {
-    event.preventDefault(); // Prevent default link behavior
-
-    // Trigger confetti animation
+  handleClick() {
+    // Celebrate, but let the link open the repo in a new tab (set on the anchor)
+    // so the visitor keeps the portfolio open.
     this.confettiService.stars();
-    setTimeout(() => {
-      window.location.href = 'https://github.com/kirigaya07/anmol-portfolio';
-    }, 2000); // Redirect after 2 seconds
   }
 }

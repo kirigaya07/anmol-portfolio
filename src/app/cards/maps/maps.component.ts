@@ -1,5 +1,5 @@
 import { MapCacheService } from '../../services/map-cache-service.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
@@ -9,11 +9,12 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
   templateUrl: './maps.component.html',
   styleUrls: ['./maps.component.css']
 })
-export class MapsComponent implements OnInit {
+export class MapsComponent implements OnInit, OnDestroy {
 
   mapUrl: SafeResourceUrl | null = null;
   mapLoaded = false;
   mapFailed = false;
+  private loadTimeout: ReturnType<typeof setTimeout> | null = null;
   readonly fallbackExternalUrl =
     'https://www.google.com/maps?q=Bengaluru,+Karnataka';
   private readonly fallbackEmbedUrl =
@@ -36,6 +37,26 @@ export class MapsComponent implements OnInit {
       this.mapCacheService.setMapDetails(this.fallbackEmbedUrl);
       this.mapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.fallbackEmbedUrl);
     }
+
+    // Cross-origin iframes don't reliably fire (error), so fall back if the
+    // map hasn't reported a successful load within a reasonable window.
+    this.clearLoadTimeout();
+    this.loadTimeout = setTimeout(() => {
+      if (!this.mapLoaded) {
+        this.mapFailed = true;
+      }
+    }, 8000);
+  }
+
+  private clearLoadTimeout(): void {
+    if (this.loadTimeout !== null) {
+      clearTimeout(this.loadTimeout);
+      this.loadTimeout = null;
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.clearLoadTimeout();
   }
 
   private isEmbeddableMapUrl(url: string): boolean {
@@ -45,6 +66,7 @@ export class MapsComponent implements OnInit {
   onMapLoad(): void {
     this.mapLoaded = true;
     this.mapFailed = false;
+    this.clearLoadTimeout();
   }
 
   onMapError(): void {

@@ -36,7 +36,7 @@ export class HomeComponent implements OnInit {
   }
 
   updateGridCols(windowWidth: number) {
-    this.profile = windowWidth >= 1024 ? 'col-span-2 col-span-1' :
+    this.profile = windowWidth >= 1024 ? 'col-span-2' :
       windowWidth >= 768 ? 'col-span-1' :
         'col-span-2';
 
