@@ -3,8 +3,6 @@ import { DarkModeService } from './services/dark-mode.service';
 import {
   Component,
   HostListener,
-  Renderer2,
-  ElementRef,
   inject,
   OnInit,
 } from '@angular/core';
@@ -44,20 +42,10 @@ import { animate, style, transition, trigger } from '@angular/animations';
 })
 export class AppComponent implements OnInit {
   title = 'anmol';
-  constructor(private renderer: Renderer2, private el: ElementRef) {}
   ngOnInit(): void {
     initFlowbite();
     injectSpeedInsights();
     vercel();
-
-    this.renderer.setStyle(this.el.nativeElement, 'user-select', 'none');
-    this.renderer.setStyle(
-      this.el.nativeElement,
-      '-webkit-user-select',
-      'none'
-    );
-    this.renderer.setStyle(this.el.nativeElement, '-moz-user-select', 'none');
-    this.renderer.setStyle(this.el.nativeElement, '-ms-user-select', 'none');
   }
   darkModeService: DarkModeService = inject(DarkModeService);
   showBackToTop = false;

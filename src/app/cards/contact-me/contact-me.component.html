@@ -1,8 +1,8 @@
 <div
-  class="button bg-white dark:bg-gray-800 col-span-2 rounded-[30px] relative h-[280px] hover:shadow-lg p-4 md:px-12 pb-20 overflow-hidden"
+  class="button bg-white dark:bg-rated-panel dark:border dark:border-rated-line col-span-2 rounded-[30px] relative h-[280px] hover:shadow-lg p-4 md:px-12 pb-20 overflow-hidden"
 >
   <div
-    class="bg-[#98d0ff] dark:bg-gray-800 rounded-bl-full w-48 h-44 absolute top-0 right-0 flex items-center justify-center"
+    class="bg-[#98d0ff] dark:bg-rated-ac/10 rounded-bl-full w-48 h-44 absolute top-0 right-0 flex items-center justify-center"
   ></div>
   <button (click)="confettiService.celebrate()">
     <img
@@ -84,8 +84,10 @@
   >
     <a
       href="https://github.com/kirigaya07/anmol-portfolio"
+      target="_blank"
+      rel="noopener noreferrer"
       cdkCopyToClipboard="https://github.com/kirigaya07/anmol-portfolio"
-      (click)="handleClick($event)"
+      (click)="handleClick()"
       class="mr-2 flex items-center"
     >
       <span class="mr-2">Star my project if you like what you see!</span>
@@ -103,7 +105,7 @@
       target="_blank"
     >
       <button
-        class="Btn bg-white duration-500 dark:bg-gray-700 absolute truncate m-4 whitespace-nowrap left-0 bottom-0 w-10 h-10 hover:w-[135px] hover:pl-2 flex justify-center items-center hover:justify-start rounded-full cursor-pointer ring-1 hover:ring-4 ring-gray-200 dark:ring-gray-400"
+        class="Btn bg-white duration-500 dark:bg-rated-panel2 absolute truncate m-4 whitespace-nowrap left-0 bottom-0 w-10 h-10 hover:w-[135px] hover:pl-2 flex justify-center items-center hover:justify-start rounded-full cursor-pointer ring-1 hover:ring-4 ring-gray-200 dark:ring-rated-line"
       >
         <img class="w-5 lg:w-5" src="assets/img/arrow.svg" alt="" />
         <div class="text">Contact Me</div>

@@ -1,50 +1,439 @@
+/* About — career as a git log. Themed light (default) + dark via .dark on body. */
+:host {
+  --tier-working: #3b82f6;
+  --tier-proficient: #a855f7;
+  --tier-advanced: #f5a623;
+  --tier-expert: #e5484d;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-@import url('https://fonts.googleapis.com/css2?family=Playwrite+HR+Lijeva:wght@400;700&family=Roboto:wght@400;700&display=swap');
+  /* light */
+  --panel: #ffffff;
+  --panel-2: #f6f8fa;
+  --line: #d0d7de;
+  --line-soft: #e4e8ec;
+  --text: #1f2328;
+  --soft: #424a53;
+  --muted: #656d76;
+  --dim: #8c959f;
+  --ac: #1a7f37;
+  --shadow: 0 10px 30px -18px rgba(31, 35, 40, 0.25);
 
-.font-playwrite {
-    font-family: 'Playwrite HR Lijeva', cursive;
+  display: block;
 }
 
-.font-raleway {
-    font-family: 'Raleway', sans-serif;
-
+:host-context(.dark) {
+  --panel: #161b22;
+  --panel-2: #1c2229;
+  --line: #30363d;
+  --line-soft: #21262d;
+  --text: #e6edf3;
+  --soft: #c9d1d9;
+  --muted: #7d8590;
+  --dim: #545c66;
+  --ac: #39d353;
+  --shadow: 0 22px 50px -28px rgba(0, 0, 0, 0.8);
 }
 
-/* Custom animation for image swap */
-@keyframes fadeIn {
-    0% {
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 1;
-    }
+.about {
+  padding: 14px 16px 80px;
+}
+.inner {
+  max-width: 860px;
+  margin: 0 auto;
 }
 
-.image-container {
-    position: relative;
+/* header */
+.cmdline {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
 }
-
-.image-container img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transition: opacity 0.3s ease-in-out;
+.cmdline .prompt {
+  color: var(--ac);
 }
-
-.image-container .default-image {
-    opacity: 1;
+.cmdline .path {
+  color: var(--tier-working);
 }
-
-.image-container .hover-image {
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: var(--ac);
+  margin-left: 4px;
+  vertical-align: -2px;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
     opacity: 0;
-    animation: fadeIn 0.3s ease-in-out;
+  }
 }
 
-.hover-trigger:hover .default-image {
-    opacity: 0;
+.bio {
+  font-family: var(--mono);
+  font-size: clamp(14px, 2vw, 16px);
+  line-height: 1.65;
+  color: var(--soft);
+  border-left: 2px solid var(--ac);
+  padding-left: 16px;
+  margin: 0 0 38px;
 }
 
-.hover-trigger:hover .hover-image {
+/* timeline spine */
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 26px;
+}
+/* SVG serpentine — the flowing light path */
+.flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.flow-base {
+  stroke: var(--line);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.flow-lit {
+  stroke: var(--ac);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ac) 80%, transparent));
+}
+.flow-trail {
+  stroke: color-mix(in srgb, var(--ac) 55%, #ffffff);
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px var(--ac));
+  transition: opacity 0.25s ease;
+}
+.flow-head {
+  fill: var(--panel);
+  stroke: var(--ac);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 9px var(--ac));
+  transition: opacity 0.25s ease;
+}
+
+.commit {
+  position: relative;
+  padding-bottom: 14px;
+}
+.node {
+  position: absolute;
+  left: -26px;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 0 0 4px var(--panel-2);
+  z-index: 2;
+}
+.commit[data-kind='work'] .node {
+  background: var(--ac);
+}
+.commit[data-kind='edu'] .node {
+  background: var(--tier-working);
+}
+.commit[data-kind='milestone'] .node {
+  background: var(--tier-proficient);
+}
+.commit.is-head .node {
+  box-shadow: 0 0 0 4px var(--panel-2), 0 0 12px var(--ac);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+/* entry card — also the scroll-reveal target (node stays put on the curve) */
+.entry {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(6px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.5, 0, 0.5, 1),
+    filter 0.6s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition-delay: var(--rd, 0ms);
+}
+.commit.in-view .entry {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+.commit.open .entry,
+.commit.in-view .entry:hover {
+  border-color: color-mix(in srgb, var(--ac) 45%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  background: none;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+}
+.row.clickable {
+  cursor: pointer;
+}
+.row:not(.clickable) {
+  cursor: default;
+}
+.row:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: -2px;
+}
+
+.hash {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+  background: var(--panel-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 5px;
+  padding: 3px 7px;
+  flex-shrink: 0;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.title {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+.badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ac);
+  border: 1px solid color-mix(in srgb, var(--ac) 50%, transparent);
+  background: color-mix(in srgb, var(--ac) 12%, transparent);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.sub {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.sub .role {
+  color: var(--soft);
+}
+.dot-sep {
+  color: var(--dim);
+}
+.place {
+  color: var(--dim);
+}
+
+.chev {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.3s ease;
+}
+.commit.open .chev {
+  transform: rotate(180deg);
+  color: var(--ac);
+}
+
+.note {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  padding: 0 15px 13px 15px;
+  margin: -4px 0 0;
+}
+
+/* expandable detail — animated auto height via grid */
+.detail-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.commit.open .detail-wrap {
+  grid-template-rows: 1fr;
+}
+.detail {
+  overflow: hidden;
+  min-height: 0;
+}
+.detail > section,
+.detail > .chips {
+  padding: 0 15px;
+}
+.detail > section:first-child {
+  padding-top: 4px;
+}
+.detail section h3 {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ac);
+  margin: 16px 0 6px;
+}
+.detail section p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--soft);
+  margin: 0;
+}
+.detail section p.pre {
+  white-space: pre-line;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.project img {
+  width: 150px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  display: block;
+}
+.project a,
+.project span {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--soft);
+  text-decoration: none;
+}
+.project a:hover {
+  color: var(--ac);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 16px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  text-decoration: none;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-2);
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.chip:hover {
+  border-color: color-mix(in srgb, var(--ac) 55%, var(--line));
+  transform: translateY(-1px);
+}
+.chip img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+/* desktop: serpentine — curve weaves down the middle, cards hang off each bend */
+@media (min-width: 768px) {
+  .timeline {
+    padding-left: 0;
+  }
+  .commit {
+    padding-bottom: 30px;
+  }
+  .entry {
+    width: 30%;
+  }
+  .commit.side-left .entry {
+    margin-right: 70%;
+  }
+  .commit.side-right .entry {
+    margin-left: 70%;
+  }
+
+  /* nodes sit on the curve's bends, at each card's inner edge (no transform —
+     keeps the head pulse intact). Cards 30% wide leave a wide central channel
+     for the line to swing through: 30% ↔ 70%. */
+  .commit.side-left .node {
+    left: calc(30% - 6px);
+  }
+  .commit.side-right .node {
+    left: calc(70% - 6px);
+  }
+
+  /* reveal each card sliding in from its own side */
+  .commit.side-left:not(.in-view) .entry {
+    transform: translate(-46px, 12px);
+  }
+  .commit.side-right:not(.in-view) .entry {
+    transform: translate(46px, 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .commit.is-head .node {
+    animation: none;
+  }
+  .entry {
     opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .commit.side-left:not(.in-view) .entry,
+  .commit.side-right:not(.in-view) .entry {
+    transform: none;
+  }
+  .detail-wrap,
+  .chev,
+  .chip,
+  .flow-head {
+    transition: none;
+  }
 }
